@@ -1,9 +1,9 @@
 package eu.kanade.tachiyomi.animeextension.en.kisskh
 
-import aniyomi.lib.streamtapeextractor.StreamTapeExtractor
-import aniyomi.lib.vidmolyextractor.VidMolyExtractor
 import androidx.preference.EditTextPreference
 import androidx.preference.PreferenceScreen
+import aniyomi.lib.streamtapeextractor.StreamTapeExtractor
+import aniyomi.lib.vidmolyextractor.VidMolyExtractor
 import eu.kanade.tachiyomi.animesource.ConfigurableAnimeSource
 import eu.kanade.tachiyomi.animesource.model.AnimeFilter
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
@@ -136,10 +136,8 @@ abstract class KissKh :
         status = parseStatus(infoValue(document, "Status"))
     }
 
-    private fun infoValue(document: Document, label: String): String? {
-        return document.selectFirst("dt:containsOwn($label)")
-            ?.nextElementSibling()?.text()?.trim()?.takeIf { it.isNotBlank() }
-    }
+    private fun infoValue(document: Document, label: String): String? =
+        document.selectFirst("dt:containsOwn($label)")?.nextElementSibling()?.text()?.trim()?.takeIf { it.isNotBlank() }
 
     private fun parseStatus(statusString: String?): Int {
         val s = statusString?.lowercase() ?: return SAnime.UNKNOWN
@@ -211,12 +209,10 @@ abstract class KissKh :
 
     override fun popularAnimeNextPageSelector() = throw UnsupportedOperationException()
 
-    private fun dramasRequest(page: Int): Request {
-        return if (page <= 1) {
-            GET("$baseUrl/dramas/")
-        } else {
-            GET("$baseUrl/dramas/page/$page/")
-        }
+    private fun dramasRequest(page: Int): Request = if (page <= 1) {
+        GET("$baseUrl/dramas/")
+    } else {
+        GET("$baseUrl/dramas/page/$page/")
     }
 
     private fun dramasParse(response: Response): AnimesPage {
