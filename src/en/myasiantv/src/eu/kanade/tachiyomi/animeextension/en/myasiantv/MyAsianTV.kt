@@ -12,9 +12,6 @@ import eu.kanade.tachiyomi.animesource.model.SEpisode
 import eu.kanade.tachiyomi.animesource.model.Track
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.network.GET
-import javax.crypto.Cipher
-import javax.crypto.spec.IvParameterSpec
-import javax.crypto.spec.SecretKeySpec
 import keiyoushi.annotation.Source
 import keiyoushi.utils.ParsedAnimeHttpLegacySource
 import keiyoushi.utils.getPreferencesLazy
@@ -25,6 +22,9 @@ import okhttp3.Response
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 /**
  * MyAsianTV — Asian drama (incl. BL) with English subtitles.
@@ -144,9 +144,7 @@ abstract class MyAsianTV :
     // =============================== Latest ===============================
     override fun latestUpdatesRequest(page: Int): Request = GET("$baseUrl/")
 
-    override fun latestUpdatesParse(response: Response): AnimesPage {
-        return AnimesPage(homeSeries(response.useAsJsoup()), false)
-    }
+    override fun latestUpdatesParse(response: Response): AnimesPage = AnimesPage(homeSeries(response.useAsJsoup()), false)
 
     override fun latestUpdatesSelector() = throw UnsupportedOperationException()
 
@@ -157,9 +155,7 @@ abstract class MyAsianTV :
     // ============================== Popular ===============================
     override fun popularAnimeRequest(page: Int): Request = GET("$baseUrl/")
 
-    override fun popularAnimeParse(response: Response): AnimesPage {
-        return AnimesPage(homeSeries(response.useAsJsoup()), false)
-    }
+    override fun popularAnimeParse(response: Response): AnimesPage = AnimesPage(homeSeries(response.useAsJsoup()), false)
 
     override fun popularAnimeSelector() = throw UnsupportedOperationException()
 
