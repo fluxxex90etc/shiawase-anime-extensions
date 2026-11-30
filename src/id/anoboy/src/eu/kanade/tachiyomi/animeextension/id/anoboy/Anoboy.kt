@@ -140,12 +140,10 @@ abstract class Anoboy :
 
     override fun episodeFromElement(element: Element) = throw UnsupportedOperationException()
 
-    private fun parseEpisodeLinks(document: Document): List<SEpisode> {
-        return document.select("a[href*=-episode-][href*=subtitle-indonesia]")
-            .mapNotNull { link -> episodeFromLink(link) }
-            .distinctBy { it.url }
-            .sortedBy { it.episode_number }
-    }
+    private fun parseEpisodeLinks(document: Document): List<SEpisode> = document.select("a[href*=-episode-][href*=subtitle-indonesia]")
+        .mapNotNull { link -> episodeFromLink(link) }
+        .distinctBy { it.url }
+        .sortedBy { it.episode_number }
 
     private fun episodeFromLink(link: Element): SEpisode? {
         val href = link.attr("href").ifBlank { return null }

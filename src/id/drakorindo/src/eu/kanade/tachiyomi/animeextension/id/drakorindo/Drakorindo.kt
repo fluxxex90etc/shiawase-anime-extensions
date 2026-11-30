@@ -119,13 +119,11 @@ abstract class Drakorindo :
         return lazy ?: img.absUrl("src").takeIf { it.isNotBlank() }
     }
 
-    private fun cleanTitle(raw: String): String {
-        return raw.trim()
-            .replace(TITLE_PREFIX_REGEX, "")
-            .replace(TITLE_SUFFIX_REGEX, "")
-            .replace(TITLE_SITE_REGEX, "")
-            .trim()
-    }
+    private fun cleanTitle(raw: String): String = raw.trim()
+        .replace(TITLE_PREFIX_REGEX, "")
+        .replace(TITLE_SUFFIX_REGEX, "")
+        .replace(TITLE_SITE_REGEX, "")
+        .trim()
 
     // ============================== Episodes ==============================
     // Every episode on the detail page is listed, even download-only
@@ -333,8 +331,14 @@ abstract class Drakorindo :
         private val TITLE_SITE_REGEX = Regex("\\s+-\\s+DRAKORINDO\\s*$", RegexOption.IGNORE_CASE)
 
         private val DETAIL_LABELS = listOf(
-            "Title", "Format", "Country", "Episodes", "Aired On", "Aired",
-            "Original Network", "Duration",
+            "Title",
+            "Format",
+            "Country",
+            "Episodes",
+            "Aired On",
+            "Aired",
+            "Original Network",
+            "Duration",
         )
     }
 }
