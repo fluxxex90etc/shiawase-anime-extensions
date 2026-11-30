@@ -262,6 +262,10 @@ abstract class MyAsianTV :
 
     private fun videosFromEmbed(embedUrl: String, referer: String): List<Video> {
         val embedHeaders = headers.newBuilder().add("Referer", referer).build()
+        // The segment host (jungkookido.top) rejects the episode-page
+        // Referer (302 to example.com -> black screen); the VidBasic
+        // embed URL is accepted (206). Video requests use it instead.
+        val videoHeaders = headers.newBuilder().add("Referer", embedUrl).build()
         val html = runCatching {
             client.newCall(GET(embedUrl, embedHeaders)).execute().use { it.body.string() }
         }.getOrNull() ?: return emptyList()
@@ -277,7 +281,7 @@ abstract class MyAsianTV :
             Video(
                 videoUrl = streamUrl,
                 videoTitle = provider,
-                headers = embedHeaders,
+                headers = videoHeaders,
                 subtitleTracks = subtitleUrl?.let { listOf(Track(it, "English")) }.orEmpty(),
             )
         }
