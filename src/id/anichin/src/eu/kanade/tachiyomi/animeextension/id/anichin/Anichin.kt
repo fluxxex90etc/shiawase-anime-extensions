@@ -20,6 +20,7 @@ import keiyoushi.utils.ParsedAnimeHttpLegacySource
 import keiyoushi.utils.getPreferencesLazy
 import keiyoushi.utils.useAsJsoup
 import kotlinx.coroutines.runBlocking
+import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.Response
@@ -84,6 +85,14 @@ abstract class Anichin :
     override val baseUrl: String
         get() = (preferences.getString(BASE_URL_KEY, DEFAULT_BASE_URL) ?: DEFAULT_BASE_URL)
             .trimEnd('/')
+
+    // Covers are hotlink-protected: /wp-content/uploads/* answers
+    // Cloudflare 403 without a Referer from the site itself (verified
+    // live 2026-12-01: no Referer -> 403; Referer anichin.moe -> 200
+    // image/jpeg). The app loads covers with the source headers, so
+    // the Referer must ride along on them.
+    override val headers: Headers
+        get() = super.headers.newBuilder().add("Referer", "$baseUrl/").build()
 
     // =========================== Anime Details ============================
     override fun animeDetailsParse(document: Document): SAnime = SAnime.create().apply {
@@ -323,7 +332,7 @@ abstract class Anichin :
                 listOf(Video(videoUrl = url, videoTitle = server.ifBlank { "Server" }))
             else -> emptyList()
         }
-        val embedHeaders = headers.newBuilder().add("Referer", url).build()
+        val embedHeaders = headers.newBuilder().set("Referer", url).build()
         return videos.map { video ->
             if (video.headers == null) video.copy(headers = embedHeaders) else video
         }
