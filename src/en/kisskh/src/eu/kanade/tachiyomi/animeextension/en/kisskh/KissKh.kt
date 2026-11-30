@@ -136,8 +136,7 @@ abstract class KissKh :
         status = parseStatus(infoValue(document, "Status"))
     }
 
-    private fun infoValue(document: Document, label: String): String? =
-        document.selectFirst("dt:containsOwn($label)")?.nextElementSibling()?.text()?.trim()?.takeIf { it.isNotBlank() }
+    private fun infoValue(document: Document, label: String): String? = document.selectFirst("dt:containsOwn($label)")?.nextElementSibling()?.text()?.trim()?.takeIf { it.isNotBlank() }
 
     private fun parseStatus(statusString: String?): Int {
         val s = statusString?.lowercase() ?: return SAnime.UNKNOWN
