@@ -20,7 +20,6 @@ import keiyoushi.utils.ParsedAnimeHttpLegacySource
 import keiyoushi.utils.getPreferencesLazy
 import keiyoushi.utils.useAsJsoup
 import kotlinx.coroutines.runBlocking
-import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.Response
@@ -90,9 +89,9 @@ abstract class Anichin :
     // Cloudflare 403 without a Referer from the site itself (verified
     // live 2026-12-01: no Referer -> 403; Referer anichin.moe -> 200
     // image/jpeg). The app loads covers with the source headers, so
-    // the Referer must ride along on them.
-    override val headers: Headers
-        get() = super.headers.newBuilder().add("Referer", "$baseUrl/").build()
+    // the Referer must ride along on them. (Note: `headers` itself is
+    // final in this lib — the open hook is headersBuilder().)
+    override fun headersBuilder() = super.headersBuilder().add("Referer", "$baseUrl/")
 
     // =========================== Anime Details ============================
     override fun animeDetailsParse(document: Document): SAnime = SAnime.create().apply {
