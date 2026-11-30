@@ -151,7 +151,7 @@ abstract class Anoboy :
         val number = EPISODE_NUMBER_REGEX.find(path)?.groupValues?.getOrNull(1)?.toIntOrNull()
             ?: EPISODE_NUMBER_REGEX.find(link.text())?.groupValues?.getOrNull(1)?.toIntOrNull()
             ?: return null
-        val title = link.selectFirst("h3.ibox1")?.text()?.trim().takeIf { it.isNotBlank() }
+        val title = link.selectFirst("h3.ibox1")?.text()?.trim()?.takeIf { it.isNotBlank() }
             ?: link.attr("title").takeIf { it.isNotBlank() }
             ?: link.text().trim().takeIf { it.isNotBlank() }
         return SEpisode.create().apply {
@@ -225,7 +225,7 @@ abstract class Anoboy :
         val href = element.attr("href").ifBlank { return null }
         val path = href.replace(Regex("^https?://[^/]+"), "").takeIf { it.isNotBlank() } ?: return null
         val title = element.attr("title").takeIf { it.isNotBlank() }
-            ?: element.selectFirst("h3.ibox1")?.text()?.trim().takeIf { it.isNotBlank() }
+            ?: element.selectFirst("h3.ibox1")?.text()?.trim()?.takeIf { it.isNotBlank() }
             ?: path.trimEnd('/').substringAfterLast('/').replace('-', ' ').trim()
         if (title.isBlank()) return null
         return SAnime.create().apply {
