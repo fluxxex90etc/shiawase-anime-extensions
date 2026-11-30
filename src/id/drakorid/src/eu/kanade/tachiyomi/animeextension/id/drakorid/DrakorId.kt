@@ -156,8 +156,7 @@ abstract class DrakorId :
     // the same card shape: a link to /nonton/<slug>/ with a poster img.
     override fun latestUpdatesRequest(page: Int): Request = GET(baseUrl)
 
-    override fun latestUpdatesParse(response: Response): AnimesPage =
-        cardParse(response.useAsJsoup())
+    override fun latestUpdatesParse(response: Response): AnimesPage = cardParse(response.useAsJsoup())
 
     override fun latestUpdatesSelector() = throw UnsupportedOperationException()
 
@@ -168,8 +167,7 @@ abstract class DrakorId :
     // ============================== Popular ===============================
     override fun popularAnimeRequest(page: Int): Request = GET(baseUrl)
 
-    override fun popularAnimeParse(response: Response): AnimesPage =
-        cardParse(response.useAsJsoup())
+    override fun popularAnimeParse(response: Response): AnimesPage = cardParse(response.useAsJsoup())
 
     override fun popularAnimeSelector() = throw UnsupportedOperationException()
 
@@ -328,8 +326,7 @@ abstract class DrakorId :
         return tracks.sortedBy { if (it.lang.equals("Indonesian", ignoreCase = true)) 0 else 1 }
     }
 
-    private fun parseJsonObject(text: String): JsonObject? =
-        runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
+    private fun parseJsonObject(text: String): JsonObject? = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
 
     override fun videoFromElement(element: Element) = throw UnsupportedOperationException()
 
