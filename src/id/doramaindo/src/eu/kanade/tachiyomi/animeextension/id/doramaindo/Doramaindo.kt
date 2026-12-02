@@ -82,10 +82,18 @@ abstract class Doramaindo :
     private val preferences by getPreferencesLazy()
 
     // Base URL is a preference (Floppa's requirement): a domain move must
-    // only need a link change, not a rebuild.
+    // only need a link change, not a rebuild. The stored value is
+    // migrated on read: v14.1 stored doramaindo.id, and that domain now
+    // 302s EVERY path to the .ai homepage (path dropped) — so a stale
+    // .id value makes detail pages parse as the homepage (tagline title,
+    // no episodes) and pagination loop on page 1. Replacing the domain
+    // here fixes every v14.1 install on update, no settings visit needed.
     override val baseUrl: String
         get() = (preferences.getString(BASE_URL_KEY, DEFAULT_BASE_URL) ?: DEFAULT_BASE_URL)
+            .trim()
             .trimEnd('/')
+            .replace("doramaindo.id", "doramaindo.ai")
+            .ifEmpty { DEFAULT_BASE_URL }
 
     // Covers live in /media/covers/* — same hotlink-protection risk
     // as Anichin (verified there: no Referer -> Cloudflare 403),
