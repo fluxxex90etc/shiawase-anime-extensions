@@ -108,10 +108,8 @@ abstract class Doramaindo :
     // Info blocks look like: <p><b>Status </b>: <a ...>Finished</a>
     // (the <p> tags are sometimes unclosed, so Jsoup nesting is not
     // trusted — match on the <b> label instead).
-    private fun infoBlock(document: Document, label: String): Element? {
-        return document.select("p").firstOrNull { p ->
-            p.selectFirst("b")?.text()?.trim()?.startsWith(label) == true
-        }
+    private fun infoBlock(document: Document, label: String): Element? = document.select("p").firstOrNull { p ->
+        p.selectFirst("b")?.text()?.trim()?.startsWith(label) == true
     }
 
     private fun parseStatus(statusString: String?): Int {
