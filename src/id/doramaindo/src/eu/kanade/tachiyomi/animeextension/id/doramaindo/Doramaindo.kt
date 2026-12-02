@@ -91,7 +91,7 @@ abstract class Doramaindo :
     // =========================== Anime Details ============================
     override fun animeDetailsParse(document: Document): SAnime = SAnime.create().apply {
         title = document.selectFirst("h1.jdl")?.text()?.trim()
-            ?.substringBefore(" Episode ").trim()
+            ?.substringBefore(" Episode ")?.trim()
             ?.takeIf { it.isNotBlank() }
             ?: document.selectFirst("h1")?.text()?.trim().orEmpty()
         thumbnail_url = document.selectFirst("meta[property=og:image]")?.attr("content")
@@ -133,7 +133,7 @@ abstract class Doramaindo :
             val number = NUMBER_REGEX.find(key)?.value?.toFloatOrNull()
                 ?: return@mapNotNull null
             val name = document.selectFirst("#$key h4")?.text()?.trim()
-                ?.substringAfter("Streaming ").trim().orEmpty()
+                ?.substringAfter("Streaming ")?.trim().orEmpty()
             SEpisode.create().apply {
                 this.name = name.ifBlank { "Episode ${number.toInt()}" }
                 episode_number = number
