@@ -125,23 +125,25 @@ abstract class Doramaindo :
 
     override fun episodeListParse(response: Response): List<SEpisode> {
         val document = response.useAsJsoup()
-        return document.select("div.episode-grid a.episode-tile[href]").mapNotNull { tile ->
-            val href = tile.attr("href").ifBlank { return@mapNotNull null }
-            val path = href.replace(DOMAIN_REGEX, "")
-            if (!path.startsWith("/nonton-")) return@mapNotNull null
-            // The slug itself holds the year ("/nonton-...-2026/episode-1"),
-            // so the episode number must come from "/episode-N", not the
-            // first number in the path.
-            val number = EPISODE_NUMBER_REGEX.find(path)?.groupValues?.getOrNull(1)?.toFloatOrNull()
-                ?: NUMBER_REGEX.find(tile.text())?.value?.toFloatOrNull()
-                ?: return@mapNotNull null
-            val name = tile.attr("aria-label").trim().ifBlank { tile.text().trim() }
-            SEpisode.create().apply {
-                this.name = name.ifBlank { "Episode ${number.toInt()}" }
-                episode_number = number
-                setUrlWithoutDomain(path)
+        return document.select("div.episode-grid a.episode-tile[href]")
+            .mapNotNull { tile ->
+                val href = tile.attr("href").ifBlank { return@mapNotNull null }
+                val path = href.replace(DOMAIN_REGEX, "")
+                if (!path.startsWith("/nonton-")) return@mapNotNull null
+                // The slug itself holds the year ("/nonton-...-2026/episode-1"),
+                // so the episode number must come from "/episode-N", not the
+                // first number in the path.
+                val number = EPISODE_NUMBER_REGEX.find(path)?.groupValues?.getOrNull(1)?.toFloatOrNull()
+                    ?: NUMBER_REGEX.find(tile.text())?.value?.toFloatOrNull()
+                    ?: return@mapNotNull null
+                val name = tile.attr("aria-label").trim().ifBlank { tile.text().trim() }
+                SEpisode.create().apply {
+                    this.name = name.ifBlank { "Episode ${number.toInt()}" }
+                    episode_number = number
+                    setUrlWithoutDomain(path)
+                }
             }
-        }.sortedBy { it.episode_number }
+            .sortedBy { it.episode_number }
     }
 
     override fun episodeListSelector() = throw UnsupportedOperationException()
@@ -188,7 +190,8 @@ abstract class Doramaindo :
     override fun popularAnimeNextPageSelector() = throw UnsupportedOperationException()
 
     private fun listParse(document: Document, page: Int): AnimesPage {
-        val anime = document.select("div.video-grid article.drama-card").mapNotNull { cardToSAnime(it) }
+        val anime = document.select("div.video-grid article.drama-card")
+            .mapNotNull { cardToSAnime(it) }
             .distinctBy { it.url }
         return AnimesPage(anime, hasNextPage(document, page))
     }
@@ -254,15 +257,18 @@ abstract class Doramaindo :
         val episodeUrl = response.request.url.toString()
         val html = response.body.string().replace("\\", "")
         val videoHeaders = headers.newBuilder().set("Referer", episodeUrl).build()
-        val videos = VIDEO_FILE_REGEX.findAll(html).mapNotNull { match ->
-            val quality = match.groupValues[1].trim().ifBlank { return@mapNotNull null }
-            val url = match.groupValues[2].trim().ifBlank { return@mapNotNull null }
-            Video(
-                videoUrl = resolveUrl(url),
-                videoTitle = "Doramaindo $quality",
-                headers = videoHeaders,
-            )
-        }.distinctBy { it.videoUrl }.toList()
+        val videos = VIDEO_FILE_REGEX.findAll(html)
+            .mapNotNull { match ->
+                val quality = match.groupValues[1].trim().ifBlank { return@mapNotNull null }
+                val url = match.groupValues[2].trim().ifBlank { return@mapNotNull null }
+                Video(
+                    videoUrl = resolveUrl(url),
+                    videoTitle = "Doramaindo $quality",
+                    headers = videoHeaders,
+                )
+            }
+            .distinctBy { it.videoUrl }
+            .toList()
         if (videos.isNotEmpty()) return videos
         val src = VIDEO_SRC_REGEX.find(html)?.groupValues?.getOrNull(1)?.trim().orEmpty()
         if (src.isBlank()) return emptyList()
