@@ -38,7 +38,7 @@ import org.jsoup.nodes.Element
  *   Homepage / = katalog, 210 halaman, /?page=N.
  * - Kartu: "div.video-grid article.drama-card": link
  *   "a.card-thumbnail[href]" -> /nonton-<slug>-<tahun>,
- *   cover "img" src /media/covers/*.jpg (alt = judul),
+ *   cover "img" src /media/covers/<file>.jpg (alt = judul),
  *   judul "a.card-title", meta "div.card-info p" pertama
  *   ("China·2026·Thriller"), "p.card-availability"
  *   ("14 episode tersedia"), badge "span.episode-badge"
