@@ -6,12 +6,12 @@ plugins {
 
 yuzono {
     name = "Doramaindo"
-    versionCode = 1
+    versionCode = 2
     contentWarning = ContentWarning.MIXED
     libVersion = "14"
 
     source {
         lang = "id"
-        baseUrl = "https://doramaindo.id"
+        baseUrl = "https://doramaindo.ai"
     }
 }
